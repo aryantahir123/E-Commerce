@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhyberMart - Online Shopping</title>
+    <link rel="shortcut icon" href="./shopping-bag.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-bag me-2"></i>KhyberMart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="fas fa-shopping-cart position-relative">
+                                <span class="cart-badge" id="cart-count">0</span>
+                            </i>
+                        </a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Search products..." id="search-input">
+                    <button class="btn btn-outline-primary" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Welcome to KhyberMart</h1>
+            <p class="lead">Discover amazing products at unbeatable prices</p>
+            <a href="#products" class="btn btn-light btn-lg mt-3">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Filters Section -->
+        <div class="filter-section">
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="category-filter" class="form-label">Filter by Category</label>
+                    <select class="form-select" id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="men's clothing">Men's Clothing</option>
+                        <option value="women's clothing">Women's Clothing</option>
+                        <option value="jewelery">Jewelry</option>
+                        <option value="electronics">Electronics</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="price-range" class="form-label">Price Range: $<span id="price-value">0 - 1000</span></label>
+                    <input type="range" class="form-range" id="price-range" min="0" max="1000" step="10" value="1000">
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="products">
+            <h2 class="mb-4">Featured Products</h2>
+            <div class="loader" id="products-loader">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="row" id="products-container">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>KhyberMart</h5>
+                    <p>Your one-stop destination for all your shopping needs. Quality products at affordable prices.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white">Home</a></li>
+                        <li><a href="cart.html" class="text-white">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <address>
+                        <i class="fas fa-envelope me-2"></i><a href="mailto:aryanktk377@gmail.com">aryanktk377@gmail.com</a><br>
+                        <i class="fas fa-phone me-2"></i> +92 3369196285
+                    </address>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2025 KhyberMart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Details Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-product-title">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="" class="img-fluid rounded" id="modal-product-image" alt="Product Image">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 id="modal-product-name"></h4>
+                            <p class="price-tag fs-3" id="modal-product-price"></p>
+                            <p id="modal-product-description"></p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary" id="modal-add-to-cart">
+                                    <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Loader Functions 
+        // ===== LOADER FUNCTIONS =====
+
+// Show main page loader
+function showPageLoader() {
+    const loaderHTML = `
+        <div class="page-transition-loader" id="page-loader">
+            <div class="brand-loader">
+                <div class="brand-logo">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <h2>KhyberMart</h2>
+                <div class="dot-pulse"></div>
+                <p>Loading your shopping experience...</p>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', loaderHTML);
+}
+
+// Hide main page loader
+function hidePageLoader() {
+    const loader = document.getElementById('page-loader');
+    if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(() => {
+            loader.remove();
+        }, 500);
+    }
+}
+
+// Show product loading skeleton
+function showProductSkeleton(count = 6) {
+    const container = document.getElementById('products-container');
+    let skeletonHTML = '<div class="skeleton-loader">';
+    
+    for (let i = 0; i < count; i++) {
+        skeletonHTML += `
+            <div class="skeleton-card">
+                <div class="skeleton-image"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+                <div class="skeleton-text medium"></div>
+                <div class="skeleton-price"></div>
+                <div class="skeleton-button"></div>
+            </div>
+        `;
+    }
+    
+    skeletonHTML += '</div>';
+    container.innerHTML = skeletonHTML;
+}
+
+// Show cart loader
+function showCartLoader() {
+    const cartContent = document.getElementById('cart-content');
+    cartContent.innerHTML = `
+        <div class="cart-loader">
+            <div class="text-center">
+                <div class="cart-icon-loader">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <p>Loading your cart...</p>
+                <div class="spinner-loader mt-3"></div>
+            </div>
+        </div>
+    `;
+}
+
+// Show checkout loader
+function showCheckoutLoader() {
+    const checkoutContent = document.getElementById('checkout-content');
+    checkoutContent.innerHTML = `
+        <div class="loader-container">
+            <div class="spinner-loader"></div>
+            <h4>Processing Your Order</h4>
+            <p>Please wait while we prepare your order...</p>
+        </div>
+    `;
+}
+
+// Show button loader
+function showButtonLoader(button) {
+    const originalText = button.innerHTML;
+    button.disabled = true;
+    button.innerHTML = `
+        <span class="btn-spinner"></span>
+        Processing...
+    `;
+    return originalText;
+}
+
+// Hide button loader
+function hideButtonLoader(button, originalText) {
+    button.disabled = false;
+    button.innerHTML = originalText;
+}
+
+// Show progress bar
+function showProgressBar() {
+    const progressHTML = `
+        <div class="progress-loader" id="progress-loader">
+            <div class="progress-bar"></div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('afterbegin', progressHTML);
+}
+
+// Hide progress bar
+function hideProgressBar() {
+    const progressLoader = document.getElementById('progress-loader');
+    if (progressLoader) {
+        progressLoader.remove();
+    }
+}
+
+// Show overlay loader
+function showOverlayLoader(message = 'Loading...') {
+    const overlayHTML = `
+        <div class="loader-overlay" id="overlay-loader">
+            <div class="loader-container">
+                <div class="spinner-loader"></div>
+                <h4>${message}</h4>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', overlayHTML);
+}
+
+// Hide overlay loader
+function hideOverlayLoader() {
+    const overlayLoader = document.getElementById('overlay-loader');
+    if (overlayLoader) {
+        overlayLoader.style.opacity = '0';
+        setTimeout(() => {
+            overlayLoader.remove();
+        }, 300);
+    }
+}
+    </script>
+    <script src="./main.js"></script>
+</body>
+</html>
